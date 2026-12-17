@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<title>RAY&CC關係學習單</title>
+<meta name="claude:search" content="手機可填寫的 RAY&CC 關係學習單，包含認識彼此、溝通地雷、金錢界線、未來默契、吵架預防針與「讓你知道我不爽的點」。可勾選、打字，內容會自動存在這支手機的瀏覽器裡。">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#fdf6f4;--card:#fff;--tx:#2b2326;--sub:#7a6a6f;--ac:#d6567a;--bd:#ecd9dd;--in:#fff8f8;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1c1618;--card:#271f22;--tx:#f3e8eb;--sub:#b5a2a8;--ac:#ef7c9b;--bd:#3c2f34;--in:#1f181b}}
+:root[data-theme="dark"]{--bg:#1c1618;--card:#271f22;--tx:#f3e8eb;--sub:#b5a2a8;--ac:#ef7c9b;--bd:#3c2f34;--in:#1f181b}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.6 -apple-system,"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif}
+main{max-width:640px;margin:0 auto;padding:16px 14px 40px}
+h1{font-size:24px;margin:8px 0 4px;text-align:center}
+.msg{background:var(--card);border:1px solid var(--bd);border-left:4px solid var(--ac);border-radius:12px;padding:14px 16px;margin:0 0 16px}.msg p{margin:0}.msg .by{text-align:right;color:var(--sub);font-size:14px;margin-top:6px}
+.lead{text-align:center;color:var(--sub);font-size:14px;margin:0 0 16px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:16px;margin:14px 0}
+h2{font-size:18px;margin:0 0 10px;color:var(--ac)}
+h3{font-size:16px;margin:18px 0 6px}
+.q{margin:12px 0 4px;font-weight:600}
+.note{color:var(--sub);font-size:14px;margin:4px 0}
+textarea,input[type=text]{width:100%;font:inherit;font-size:16px;color:var(--tx);background:var(--in);border:1px solid var(--bd);border-radius:10px;padding:10px;resize:none}
+textarea:focus,input:focus{outline:2px solid var(--ac);border-color:transparent}
+.row{margin:8px 0}.row span{display:block;font-size:14px;color:var(--sub);margin-bottom:2px}
+label.ck{display:flex;gap:10px;align-items:flex-start;padding:9px 4px;cursor:pointer}
+label.ck input{width:22px;height:22px;margin:2px 0 0;accent-color:var(--ac);flex:none}
+#sum{color:#fff;background:var(--ac);border-color:var(--ac);margin-top:22px}#out{display:none;margin-top:14px;height:320px;font-size:14px}
+button{font:inherit;font-size:14px;color:var(--sub);background:none;border:1px solid var(--bd);border-radius:20px;padding:8px 16px;display:block;margin:20px auto 0}
+.end{text-align:center;color:var(--sub);font-size:14px;margin-top:18px}
+</style>
+</head>
+<body>
+<main>
+<h1>💞 RAY&CC關係學習單</h1>
+<div class="msg"><p>我是真的很愛妳，才想透過這份學習單，讓我們更認識彼此。有任何不開心的，都可以放心對我說出來，讓我們一起為這段感情努力。我也怕自己有哪裡沒改到，所以以後有任何想法，請馬上告訴我，我會馬上改。</p><p class="by">—— Ray</p></div>
+<p class="lead">建議兩個人各填一份，填完再交換閱讀、一起聊。內容會自動存在這支手機的瀏覽器裡。</p>
+<div id="app"></div>
+<p class="end">填完後的小約定：交換閱讀，每人先說一句「謝謝你願意告訴我」，再輪流聊一個最想被理解的點，不急著反駁或解釋。</p>
+<button id="sum">整理成文字並複製</button>
+<textarea id="out" readonly></textarea>
+<button id="clr">清除全部填寫內容</button>
+</main>
+<script>
+const D=[
+["基本資料",["_填寫人","_填寫日期","_交往時間"]],
+["一、認識彼此的「現在」",["?1. 最近最讓你覺得被在乎的一個小動作是？","?2. 你覺得我最近哪裡變了（習慣、脾氣、壓力來源）？","?3. 什麼時候你最需要獨處，而不是被陪伴？"]],
+["二、溝通與地雷區",["?4. 我們吵架時，最常卡在哪一步？（例如：冷戰、翻舊帳、急著講道理）","?5. 當我情緒上來時，你希望我怎麼做，才比較接得住？","?6. 有一件你平常忍著沒說、但其實有點在意的小事嗎？"]],
+["三、金錢、生活與界線",["?7. 我們對「花錢買開心」跟「存錢」的共識在哪裡？哪裡還不一樣？","?8. 家務、行程規劃或送禮這類事，誰覺得自己扛比較多？","?9. 手機、社群、交友圈或家人互動，你覺得目前的界線舒服嗎？"]],
+["四、未來與小默契",["?10. 未來一年，最想一起完成的一趟旅行或一件事是什麼？","?11. 如果想讓感情多一點新鮮感，你會想試哪種低成本約會？","?12. 寫下一句你想對我說的感謝或抱歉。"]],
+["五、雙人勾選小挑戰（挑 3 件下個月完成）",["[一起去菜市場或超市買菜煮一頓飯","[沒有手機干擾地散步 30 分鐘","[輪流當一次對方的旅遊／行程規劃師","[一起整理房間或丟掉不需要的東西"]],
+["六、吵架預防針：我的情緒使用說明書",[
+"#1. 提前避雷區（我的隱藏開關）",
+"*最容易點燃我的 3 件小事",
+"~例如：已讀不回太久、講話被插嘴、約好卻臨時改時間",
+"_第 1 件","_第 2 件","_第 3 件",
+"*我最怕聽到的「地雷句」",
+"~例如：「隨便你」、「你每次都這樣」、「這有什麼好生氣的」",
+"_地雷句",
+"*在哪些狀態下我特別容易爆炸",
+"[肚子餓／沒睡飽","[工作或課業壓力大","[剛起床／剛下班需要放空","_其他",
+"#2. 生氣前兆偵測器",
+"*我快要生氣或委屈時，通常會出現的前兆",
+"[突然變得很安靜、不太想講話","[語氣變平、只回「嗯」、「好」、「沒事」","[臉臭、嘆氣、滑手機不看人","[講話開始變快或變衝","_其他",
+"#3. 衝突降溫與急救包",
+"_我們的「暫停暗號」",
+"_暫停幾分鐘後再回來聊",
+"~約定好：聽到暗號就先各自冷靜，不准翻舊帳，時間到再回來聊。",
+"*當我卡在情緒裡時，最能讓我冷靜下來的方式",
+"[先讓我一個人待一下，不要一直追問","[抱抱我，先不要跟我講道理","[幫我買點吃的喝的，轉移注意力","[聽我把話講完，認同我的感受就好",
+"?吵完架後，我最希望怎麼和好？（例如：主動牽手、傳個貼圖給台階、睡前抱一下）"]],
+["七、讓你知道我不爽的點",[
+"#1. 我不爽的原因通常是哪一類？（可複選）",
+"[覺得被忽略（訊息不回、聊天時分心、約會一直看手機）","[覺得不被尊重（被打斷、被嘲笑、當著別人的面被糗）","[覺得不公平（家務、花費、遷就總是我在付出）","[覺得被誤會（話被曲解、動機被亂猜）","[期待落差（說好的事沒做到、忘記重要的日子）","[覺得沒有安全感（行蹤不明、曖昧互動、不讓我進入你的生活圈）","?其他（也可以把過去發生過、讓我不爽的錯誤寫在這裡，寫下發生了什麼事和我的感受就好）",
+"_以上最嚴重的一項是",
+"#2. 我不爽的「程度對照表」",
+"_有點小不爽時，我會","_這時你可以這樣做",
+"_真的不開心時，我會","_這時你可以這樣做",
+"_已經爆炸時，我會","_這時你可以這樣做",
+"#3. 我的「口是心非」翻譯機",
+"_我說「沒事」，通常代表","_我說「隨便」，通常代表","_我說「你自己決定」，通常代表","_我已讀不回或突然變冷淡，通常代表",
+"#4. 還沒好好說開的事",
+"~用「事實＋我的感受＋我的希望」來寫，不是翻舊帳，而是讓對方理解。",
+"?(1) 當＿＿＿＿發生，我覺得＿＿＿＿，我希望＿＿＿＿。","?(2) 當＿＿＿＿發生，我覺得＿＿＿＿，我希望＿＿＿＿。","?(3) 當＿＿＿＿發生，我覺得＿＿＿＿，我希望＿＿＿＿。",
+"#5. 我希望你發現我不爽時，怎麼開口問？",
+"[直接問我：「你是不是不開心？」","[先給我一點空間，過一陣子再來問我","[用傳訊息的方式問，不要當面逼問","[不用問，抱抱我就好","_其他",
+"#6. 我也要承認的事",
+"_我自己可能會讓你不爽的地方","_我願意為此努力的一件小事"]]
+];
+const app=document.getElementById('app');let S={};
+try{S=JSON.parse(localStorage.getItem('cw')||'{}')}catch(e){}
+function save(){try{localStorage.setItem('cw',JSON.stringify(S))}catch(e){}}
+function el(t,c,x){const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+function fit(t){t.style.height='auto';t.style.height=t.scrollHeight+2+'px'}
+let k=0;const L=[];
+D.forEach(([title,items])=>{
+const sec=el('section','card');sec.appendChild(el('h2',0,title));
+items.forEach(it=>{const ty=it[0],tx=it.slice(1),id='f'+(k++);L.push([ty,tx,id,title]);
+if(ty==='#'){sec.appendChild(el('h3',0,tx));return}
+if(ty==='~'){sec.appendChild(el('p','note',tx));return}
+if(ty==='*'){sec.appendChild(el('p','q',tx));return}
+if(ty==='?'){sec.appendChild(el('p','q',tx));const t=el('textarea');t.rows=2;t.value=S[id]||'';
+t.addEventListener('input',()=>{S[id]=t.value;save();fit(t)});sec.appendChild(t);setTimeout(()=>fit(t),0);return}
+if(ty==='['){const l=el('label','ck'),c=el('input');c.type='checkbox';c.checked=!!S[id];
+c.addEventListener('change',()=>{S[id]=c.checked;save()});l.appendChild(c);l.appendChild(el('span',0,tx));sec.appendChild(l);return}
+if(ty==='_'){const r=el('div','row');r.appendChild(el('span',0,tx));const i=el('input');i.type='text';i.value=S[id]||'';
+i.addEventListener('input',()=>{S[id]=i.value;save()});r.appendChild(i);sec.appendChild(r)}
+});
+app.appendChild(sec)});
+const b=document.getElementById('clr');let armed=false;
+b.addEventListener('click',()=>{
+if(!armed){armed=true;b.textContent='再按一次確認清除';setTimeout(()=>{armed=false;b.textContent='清除全部填寫內容'},3000);return}
+try{localStorage.removeItem('cw')}catch(e){}location.reload()});
+const sb=document.getElementById('sum'),out=document.getElementById('out');
+sb.addEventListener('click',()=>{let t='💞 RAY&CC關係學習單',cur='';
+L.forEach(([ty,tx,id,sec])=>{const v=S[id];if(ty==='~')return;
+if(ty==='?'||ty==='_'){if(!v||!String(v).trim())return}else if(ty==='['){if(!v)return}
+if(sec!==cur){cur=sec;t+='\n\n■ '+sec}
+if(ty==='#')t+='\n\n【'+tx+'】';else if(ty==='*')t+='\n'+tx;else if(ty==='?')t+='\n'+tx+'\n→ '+v;else if(ty==='_')t+='\n'+tx+'：'+v;else if(ty==='[')t+='\n☑ '+tx});
+out.value=t;out.style.display='block';out.focus();out.select();
+try{navigator.clipboard.writeText(t).then(()=>{sb.textContent='已複製，可貼到 LINE 給對方'},()=>{sb.textContent='請長按下方文字複製'})}catch(e){sb.textContent='請長按下方文字複製'}});
+</script>
+</body>
+</html>
